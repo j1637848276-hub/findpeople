@@ -1,0 +1,124 @@
+model_list:
+  - model_name: resume-screening
+    litellm_params:
+      model: dashscope/qwen-plus
+      api_base: os.environ/DASHSCOPE_API_BASE
+      api_key: os.environ/DASHSCOPE_API_KEY
+      timeout: 60
+    model_info:
+      mode: chat
+      base_model: dashscope/qwen-plus
+
+  - model_name: greeting-draft
+    litellm_params:
+      model: dashscope/qwen-max
+      api_base: os.environ/DASHSCOPE_API_BASE
+      api_key: os.environ/DASHSCOPE_API_KEY
+      timeout: 60
+    model_info:
+      mode: chat
+      base_model: dashscope/qwen-max
+
+  - model_name: reply-draft
+    litellm_params:
+      model: dashscope/qwen-max
+      api_base: os.environ/DASHSCOPE_API_BASE
+      api_key: os.environ/DASHSCOPE_API_KEY
+      timeout: 60
+    model_info:
+      mode: chat
+      base_model: dashscope/qwen-max
+
+  - model_name: intent-classify
+    litellm_params:
+      model: dashscope/qwen-turbo
+      api_base: os.environ/DASHSCOPE_API_BASE
+      api_key: os.environ/DASHSCOPE_API_KEY
+      temperature: 0
+      timeout: 30
+    model_info:
+      mode: chat
+      base_model: dashscope/qwen-turbo
+
+  - model_name: education-extract
+    litellm_params:
+      model: dashscope/qwen-plus
+      api_base: os.environ/DASHSCOPE_API_BASE
+      api_key: os.environ/DASHSCOPE_API_KEY
+      temperature: 0
+      timeout: 60
+    model_info:
+      mode: chat
+      base_model: dashscope/qwen-plus
+
+  - model_name: guardrail
+    litellm_params:
+      model: dashscope/qwen-turbo
+      api_base: os.environ/DASHSCOPE_API_BASE
+      api_key: os.environ/DASHSCOPE_API_KEY
+      temperature: 0
+      timeout: 30
+    model_info:
+      mode: chat
+      base_model: dashscope/qwen-turbo
+
+  - model_name: embedding
+    litellm_params:
+      model: openai/text-embedding-v3
+      api_base: os.environ/DASHSCOPE_API_BASE
+      api_key: os.environ/DASHSCOPE_API_KEY
+      timeout: 30
+    model_info:
+      mode: embedding
+      base_model: dashscope/text-embedding-v3
+
+  - model_name: deepseek-chat
+    litellm_params:
+      model: deepseek/deepseek-chat
+      api_key: os.environ/DEEPSEEK_API_KEY
+      timeout: 60
+    model_info:
+      mode: chat
+      base_model: deepseek/deepseek-chat
+
+router_settings:
+  routing_strategy: simple-shuffle
+  enable_pre_call_checks: true
+  allowed_fails: 3
+  cooldown_time: 30
+  retry_policy:
+    TimeoutErrorRetries: 2
+    RateLimitErrorRetries: 2
+    InternalServerErrorRetries: 2
+  fallbacks:
+    - resume-screening:
+        - reply-draft
+        - deepseek-chat
+
+litellm_settings:
+  callbacks:
+    - langfuse
+  turn_off_message_logging: true
+  redact_user_api_key_info: true
+  json_logs: true
+  request_timeout: 60
+  drop_params: true
+  cache: true
+  cache_params:
+    type: redis
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    password: os.environ/REDIS_PASSWORD
+    namespace: "llm:cache:"
+    ttl: 600
+    supported_call_types:
+      - completion
+      - acompletion
+      - embedding
+      - aembedding
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  disable_master_key_return: true
+  store_prompts_in_spend_logs: false
+  forward_client_headers_to_llm_api: false
