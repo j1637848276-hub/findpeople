@@ -1,0 +1,13 @@
+{{- if .Values.pdb.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "findpeople-litellm.fullname" . }}
+  labels:
+{{ include "findpeople-litellm.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.pdb.minAvailable }}
+  selector:
+    matchLabels:
+{{ include "findpeople-litellm.selectorLabels" . | nindent 6 }}
+{{- end }}

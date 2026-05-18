@@ -7,6 +7,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.16,<2",
     "asyncpg>=0.30,<1",
+    "openai>=2.8,<3",
     "sqlalchemy[asyncio]>=2.0,<3",
 ]
 
@@ -15,7 +16,9 @@ dev = [
   "mypy==1.18.2",
   "pytest==8.4.2",
   "pytest-asyncio==1.2.0",
-  "ruff==0.14.6"
+  "pyyaml==6.0.3",
+  "ruff==0.14.6",
+  "types-PyYAML==6.0.12.20250915"
 ]
 
 [tool.uv]
@@ -23,7 +26,7 @@ package = false
 
 [tool.uv.workspace]
 members = ["services/*", "mcp-servers/*"]
-exclude = ["services/__init__.py"]
+exclude = ["services/__init__.py", "services/llm-gateway"]
 
 [tool.ruff]
 target-version = "py312"
