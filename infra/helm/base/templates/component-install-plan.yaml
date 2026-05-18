@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "findpeople-base.fullname" . }}-install-plan
+  namespace: {{ .Values.namespaces.platform | quote }}
+  labels:
+{{ include "findpeople-base.labels" . | nindent 4 }}
+data:
+  clusterName: {{ .Values.global.clusterName | quote }}
+  environment: {{ .Values.global.environment | quote }}
+  cert-manager.yaml: |
+    enabled: {{ .Values.components.certManager.enabled }}
+    repository: {{ .Values.components.certManager.repository }}
+    chart: {{ .Values.components.certManager.chart }}
+    version: {{ .Values.components.certManager.version }}
+    namespace: {{ .Values.components.certManager.namespace }}
+    installCRDs: {{ .Values.components.certManager.installCRDs }}
+  ingress.yaml: |
+    enabled: {{ .Values.components.ingress.enabled }}
+    provider: {{ .Values.components.ingress.provider }}
+    namespace: {{ .Values.components.ingress.namespace }}
+    ingressClassName: {{ .Values.components.ingress.ingressClassName }}
+  metrics-server.yaml: |
+    enabled: {{ .Values.components.metricsServer.enabled }}
+    repository: {{ .Values.components.metricsServer.repository }}
+    chart: {{ .Values.components.metricsServer.chart }}
+    version: {{ .Values.components.metricsServer.version }}
+    namespace: {{ .Values.components.metricsServer.namespace }}
+  external-secrets.yaml: |
+    enabled: {{ .Values.components.externalSecrets.enabled }}
+    repository: {{ .Values.components.externalSecrets.repository }}
+    chart: {{ .Values.components.externalSecrets.chart }}
+    version: {{ .Values.components.externalSecrets.version }}
+    namespace: {{ .Values.components.externalSecrets.namespace }}
+    secretStore:
+      provider: {{ .Values.components.externalSecrets.secretStore.provider }}
+      authSecretName: {{ .Values.components.externalSecrets.secretStore.authSecretName }}

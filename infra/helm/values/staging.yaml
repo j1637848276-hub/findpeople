@@ -1,0 +1,18 @@
+global:
+  environment: staging
+  imageRegistry: registry.cn-hangzhou.aliyuncs.com
+
+replicaCount: 2
+
+config:
+  APP_ENV: staging
+  LOG_LEVEL: info
+
+externalSecret:
+  dataFrom:
+    - extract:
+        key: findpeople/staging/service-template
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6

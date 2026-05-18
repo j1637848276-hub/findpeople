@@ -1,0 +1,18 @@
+global:
+  environment: dev
+  imageRegistry: registry.cn-hangzhou.aliyuncs.com
+
+replicaCount: 2
+
+config:
+  APP_ENV: dev
+  LOG_LEVEL: debug
+
+externalSecret:
+  dataFrom:
+    - extract:
+        key: findpeople/dev/service-template
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 4

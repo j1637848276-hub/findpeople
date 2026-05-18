@@ -1,0 +1,11 @@
+{{- $labels := include "findpeople-base.labels" . | nindent 4 -}}
+{{- range $key, $name := .Values.namespaces }}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ $name | quote }}
+  labels:
+{{ $labels }}
+    findpeople.io/namespace-role: {{ $key | quote }}
+{{- end }}

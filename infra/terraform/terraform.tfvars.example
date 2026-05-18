@@ -1,0 +1,19 @@
+enable_cloud_resources = true
+region                 = "cn-hangzhou"
+project                = "findpeople"
+environment            = "dev"
+owner                  = "platform"
+
+# Prefer environment variables or a secure CI secret store for these values.
+# alicloud_access_key = "replace-with-ram-access-key-id"
+# alicloud_secret_key = "replace-with-ram-access-key-secret"
+
+# Optional: pin zones after confirming ECS, ACK, Tair, and MSE availability.
+# availability_zones = ["cn-hangzhou-h", "cn-hangzhou-i", "cn-hangzhou-j"]
+
+oss_bucket_suffix = "your-company-dev-001"
+worker_key_name   = "findpeople-dev-worker-key"
+
+general_worker_desired_size  = 4
+temporal_worker_desired_size = 2
+ack_node_instance_types      = ["ecs.c7.2xlarge"]

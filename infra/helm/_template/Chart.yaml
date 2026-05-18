@@ -1,0 +1,9 @@
+apiVersion: v2
+name: findpeople-service
+description: Reusable Helm chart template for FindPeople platform services.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+annotations:
+  findpeople.io/component: service-template
+  findpeople.io/owner: platform
