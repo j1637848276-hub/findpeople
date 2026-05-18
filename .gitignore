@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.uv/
+uv.lock
+
+# Node
+node_modules/
+.pnpm-store/
+.turbo/
+.next/
+out/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+secrets/
+.credentials
+
+# Build artifacts
+coverage/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+
+# Generated
+.docusaurus/
+storybook-static/
+
+# OS
+.AppleDouble
+.LSOverride
+Icon?
+ehthumbs.db
+Desktop.ini
+
+# Local scratch / reverse-engineering material
+tmp/
+scratch/
+*.har
+*.local.json
+**/zhaopin-js/
+**/boss-js/
+**/liepin-js/
+
+# Captured raw data (must not be committed)
+capture-evidence/
+raw-snapshots/
