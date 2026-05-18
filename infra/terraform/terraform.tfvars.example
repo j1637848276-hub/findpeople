@@ -17,3 +17,10 @@ worker_key_name   = "findpeople-dev-worker-key"
 general_worker_desired_size  = 4
 temporal_worker_desired_size = 2
 ack_node_instance_types      = ["ecs.c7.2xlarge"]
+
+polardb_pg_version       = "14"
+polardb_pg_node_class    = "polar.pg.x4.large"
+polardb_pg_node_count    = 2
+polardb_pg_storage_space = 200
+polardb_pg_storage_type  = "PSL4"
+polardb_pg_database_name = "recruit"

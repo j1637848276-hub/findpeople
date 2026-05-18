@@ -166,3 +166,39 @@ variable "mse_gateway_spec" {
   type        = string
   default     = "MSE_GTW_2_4_200_c"
 }
+
+variable "polardb_pg_version" {
+  description = "PolarDB for PostgreSQL major version."
+  type        = string
+  default     = "14"
+}
+
+variable "polardb_pg_node_class" {
+  description = "PolarDB PostgreSQL node class. polar.pg.x4.large is 4 vCPU / 16 GiB."
+  type        = string
+  default     = "polar.pg.x4.large"
+}
+
+variable "polardb_pg_node_count" {
+  description = "PolarDB PostgreSQL node count. 2 means one primary plus one read-only standby node."
+  type        = number
+  default     = 2
+}
+
+variable "polardb_pg_storage_space" {
+  description = "PolarDB PostgreSQL reserved storage in GiB."
+  type        = number
+  default     = 200
+}
+
+variable "polardb_pg_storage_type" {
+  description = "PolarDB PostgreSQL Enterprise Edition storage type."
+  type        = string
+  default     = "PSL4"
+}
+
+variable "polardb_pg_database_name" {
+  description = "Initial application database name in the PolarDB PostgreSQL cluster."
+  type        = string
+  default     = "recruit"
+}

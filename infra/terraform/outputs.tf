@@ -46,7 +46,17 @@ output "mse_higress_id" {
   value       = try(alicloud_mse_gateway.higress[0].id, null)
 }
 
-output "polardb_pg_placeholder" {
-  description = "PolarDB-PG placeholder owned by S0-T04."
-  value       = local.polardb_pg_placeholder
+output "polardb_pg_cluster_id" {
+  description = "PolarDB PostgreSQL cluster ID."
+  value       = try(alicloud_polardb_cluster.pg[0].id, null)
+}
+
+output "polardb_pg_connection_string" {
+  description = "PolarDB PostgreSQL private connection string."
+  value       = try(alicloud_polardb_cluster.pg[0].connection_string, null)
+}
+
+output "polardb_pg_database_name" {
+  description = "Initial application database name."
+  value       = var.polardb_pg_database_name
 }
