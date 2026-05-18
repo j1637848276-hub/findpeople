@@ -1,0 +1,59 @@
+global:
+  environment: dev
+  clusterName: findpeople-dev-ack
+
+namespaces:
+  platform: recruit-platform
+  ingress: recruit-ingress
+  certManager: cert-manager
+  externalSecrets: external-secrets
+  observability: recruit-observability
+
+ingressClass:
+  enabled: true
+  name: higress
+  controller: higress.io/ingress-controller
+  default: true
+
+components:
+  certManager:
+    enabled: true
+    repository: https://charts.jetstack.io
+    chart: cert-manager
+    version: v1.16.2
+    namespace: cert-manager
+    installCRDs: true
+  ingress:
+    enabled: true
+    provider: aliyun-mse-higress
+    namespace: recruit-ingress
+    ingressClassName: higress
+  metricsServer:
+    enabled: true
+    repository: https://kubernetes-sigs.github.io/metrics-server/
+    chart: metrics-server
+    version: 3.12.2
+    namespace: kube-system
+  externalSecrets:
+    enabled: true
+    repository: https://charts.external-secrets.io
+    chart: external-secrets
+    version: 0.10.5
+    namespace: external-secrets
+    secretStore:
+      provider: alibaba
+      authSecretName: aliyun-external-secrets
+
+cert-manager:
+  crds:
+    enabled: true
+  prometheus:
+    enabled: true
+
+metrics-server:
+  args:
+    - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+
+external-secrets:
+  installCRDs: true
+  leaderElect: true

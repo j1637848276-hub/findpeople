@@ -1,0 +1,12 @@
+dependencies:
+- name: cert-manager
+  repository: https://charts.jetstack.io
+  version: v1.16.2
+- name: metrics-server
+  repository: https://kubernetes-sigs.github.io/metrics-server/
+  version: 3.12.2
+- name: external-secrets
+  repository: https://charts.external-secrets.io
+  version: 0.10.5
+digest: sha256:b136fee8aa34cb7016936ff5d927d03023436ecb6fc03a9e34e81022100d403e
+generated: "2026-05-19T00:45:45.4888727+09:00"
