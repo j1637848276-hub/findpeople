@@ -105,6 +105,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: bash scripts/ci/test.sh --node
 
+  db-smoke:
+    name: db-smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: bash scripts/ci/db-smoke.sh
+
   build:
     name: build
     runs-on: ubuntu-latest

@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Enterprise AI recruiting agent platform monorepo."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "alembic>=1.16,<2",
+    "asyncpg>=0.30,<1",
+    "sqlalchemy[asyncio]>=2.0,<3",
+]
 
 [dependency-groups]
 dev = [
@@ -19,6 +23,7 @@ package = false
 
 [tool.uv.workspace]
 members = ["services/*", "mcp-servers/*"]
+exclude = ["services/__init__.py"]
 
 [tool.ruff]
 target-version = "py312"
@@ -33,4 +38,5 @@ strict = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+pythonpath = ["."]
 testpaths = ["services", "mcp-servers", "tests"]
