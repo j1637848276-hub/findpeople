@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  ACR_REGISTRY: ${{ secrets.ACR_REGISTRY }}
+  ACR_NAMESPACE: ${{ secrets.ACR_NAMESPACE }}
+  ACR_USERNAME: ${{ secrets.ACR_USERNAME }}
+  ACR_PASSWORD: ${{ secrets.ACR_PASSWORD }}
+
+jobs:
+  docker-images:
+    name: build-and-push-docker-images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and push images
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t dockerfiles < <(find services apps mcp-servers -name Dockerfile -type f 2>/dev/null || true)
+          if [[ ${#dockerfiles[@]} -eq 0 ]]; then
+            echo "No Dockerfiles found yet; release docker step is dry-run only."
+            exit 0
+          fi
+
+          dry_run=0
+          if [[ -z "${ACR_REGISTRY}" || -z "${ACR_NAMESPACE}" || -z "${ACR_USERNAME}" || -z "${ACR_PASSWORD}" ]]; then
+            dry_run=1
+            echo "ACR secrets are not fully configured; printing docker push commands as dry-run."
+          else
+            echo "${ACR_PASSWORD}" | docker login "${ACR_REGISTRY}" --username "${ACR_USERNAME}" --password-stdin
+          fi
+
+          tag="${GITHUB_REF_NAME}"
+          for dockerfile in "${dockerfiles[@]}"; do
+            context="$(dirname "$dockerfile")"
+            service="$(basename "$context")"
+            image="${ACR_REGISTRY}/${ACR_NAMESPACE}/${service}:${tag}"
+            if [[ "${dry_run}" == "1" ]]; then
+              echo "DRY RUN: docker buildx build --platform linux/amd64 --file ${dockerfile} --tag ${image} --push ${context}"
+            else
+              docker buildx build --platform linux/amd64 --file "$dockerfile" --tag "$image" --push "$context"
+            fi
+          done
