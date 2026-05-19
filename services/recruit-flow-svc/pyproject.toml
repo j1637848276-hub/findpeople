@@ -1,0 +1,12 @@
+[project]
+name = "findpeople-recruit-flow-svc"
+version = "0.1.0"
+description = "Temporal worker service for FindPeople recruit workflows."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "langfuse>=3.9,<4",
+  "temporalio[opentelemetry]>=1.27,<2"
+]
+
+[tool.uv]
+package = false

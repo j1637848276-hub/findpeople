@@ -162,7 +162,7 @@ jobs:
           fi
 
           for dockerfile in "${dockerfiles[@]}"; do
-            context="$(dirname "$dockerfile")"
-            image="findpeople/$(basename "$context"):${GITHUB_SHA}"
+            context="."
+            image="findpeople/$(basename "$(dirname "$dockerfile")"):${GITHUB_SHA}"
             docker buildx build --load --file "$dockerfile" --tag "$image" "$context"
           done

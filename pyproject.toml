@@ -10,6 +10,7 @@ dependencies = [
     "langfuse>=3.9,<4",
     "openai>=2.8,<3",
     "sqlalchemy[asyncio]>=2.0,<3",
+    "temporalio[opentelemetry]>=1.27,<2",
 ]
 
 [dependency-groups]
@@ -42,5 +43,5 @@ strict = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-pythonpath = ["."]
+pythonpath = [".", "services/recruit-flow-svc/src"]
 testpaths = ["services", "mcp-servers", "tests"]
