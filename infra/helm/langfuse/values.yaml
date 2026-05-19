@@ -1,0 +1,114 @@
+global:
+  environment: dev
+
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  web:
+    repository: docker.io/langfuse/langfuse
+    tag: "3"
+    pullPolicy: IfNotPresent
+  worker:
+    repository: docker.io/langfuse/langfuse-worker
+    tag: "3"
+    pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+web:
+  replicaCount: 2
+  port: 3000
+  service:
+    type: ClusterIP
+    port: 3000
+    annotations: {}
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 3Gi
+
+worker:
+  replicaCount: 2
+  port: 3030
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 3Gi
+
+env:
+  NEXTAUTH_URL: https://langfuse.example.internal
+  TELEMETRY_ENABLED: "false"
+  LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+  REDIS_TLS_ENABLED: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: findpeople-langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: cn-hangzhou
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: findpeople-langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: cn-hangzhou
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "false"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  LANGFUSE_S3_BATCH_EXPORT_ENABLED: "false"
+
+externalSecret:
+  enabled: true
+  refreshInterval: 1h
+  secretStoreRef:
+    name: alicloud-kms
+    kind: ClusterSecretStore
+  targetName: ""
+  dataFrom:
+    - extract:
+        key: findpeople/dev/langfuse
+
+clickhouse:
+  enabled: true
+  image:
+    repository: docker.io/clickhouse/clickhouse-server
+    tag: "24.12"
+    pullPolicy: IfNotPresent
+  service:
+    httpPort: 8123
+    nativePort: 9000
+  persistence:
+    size: 50Gi
+    storageClassName: ""
+  resources:
+    requests:
+      cpu: "1"
+      memory: 4Gi
+    limits:
+      cpu: "4"
+      memory: 12Gi
+
+pdb:
+  enabled: true
+  webMinAvailable: 1
+  workerMinAvailable: 1
+
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+topologySpreadConstraints: []

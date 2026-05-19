@@ -39,7 +39,7 @@ def test_litellm_config_keeps_routing_observability_and_cache_boundaries() -> No
     assert config["router_settings"]["fallbacks"] == [
         {"resume-screening": ["reply-draft", "deepseek-chat"]}
     ]
-    assert config["litellm_settings"]["callbacks"] == ["langfuse"]
+    assert config["litellm_settings"]["callbacks"] == ["langfuse_otel"]
     assert config["litellm_settings"]["turn_off_message_logging"] is True
     assert config["litellm_settings"]["cache_params"]["type"] == "redis"
     assert config["litellm_settings"]["cache_params"]["namespace"] == "llm:cache:"
@@ -58,6 +58,7 @@ def test_local_compose_wires_litellm_to_redis_and_provider_env() -> None:
     assert litellm["environment"]["REDIS_HOST"] == "redis"
     assert "DASHSCOPE_API_KEY" in litellm["environment"]
     assert "DEEPSEEK_API_KEY" in litellm["environment"]
+    assert "LANGFUSE_OTEL_HOST" in litellm["environment"]
 
 
 def _load_config() -> dict[str, Any]:
