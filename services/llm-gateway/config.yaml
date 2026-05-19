@@ -97,7 +97,7 @@ router_settings:
 
 litellm_settings:
   callbacks:
-    - langfuse
+    - langfuse_otel
   turn_off_message_logging: true
   redact_user_api_key_info: true
   json_logs: true

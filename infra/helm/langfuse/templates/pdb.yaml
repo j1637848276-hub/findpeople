@@ -1,0 +1,25 @@
+{{- if .Values.pdb.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "findpeople-langfuse.fullname" . }}-web
+  labels:
+{{ include "findpeople-langfuse.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.pdb.webMinAvailable }}
+  selector:
+    matchLabels:
+{{ include "findpeople-langfuse.webSelectorLabels" . | nindent 6 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "findpeople-langfuse.fullname" . }}-worker
+  labels:
+{{ include "findpeople-langfuse.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.pdb.workerMinAvailable }}
+  selector:
+    matchLabels:
+{{ include "findpeople-langfuse.workerSelectorLabels" . | nindent 6 }}
+{{- end }}

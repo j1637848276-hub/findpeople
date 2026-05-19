@@ -1,0 +1,65 @@
+{{- if .Values.clickhouse.enabled }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "findpeople-langfuse.fullname" . }}-clickhouse
+  labels:
+{{ include "findpeople-langfuse.labels" . | nindent 4 }}
+spec:
+  serviceName: {{ include "findpeople-langfuse.fullname" . }}-clickhouse
+  replicas: 1
+  selector:
+    matchLabels:
+{{ include "findpeople-langfuse.clickhouseSelectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+{{ include "findpeople-langfuse.clickhouseSelectorLabels" . | nindent 8 }}
+    spec:
+      securityContext:
+{{ toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: clickhouse
+          image: "{{ .Values.clickhouse.image.repository }}:{{ .Values.clickhouse.image.tag }}"
+          imagePullPolicy: {{ .Values.clickhouse.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.clickhouse.service.httpPort }}
+              protocol: TCP
+            - name: native
+              containerPort: {{ .Values.clickhouse.service.nativePort }}
+              protocol: TCP
+          env:
+            - name: CLICKHOUSE_DB
+              value: default
+{{ include "findpeople-langfuse.envFromSecret" . | nindent 10 }}
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          resources:
+{{ toYaml .Values.clickhouse.resources | nindent 12 }}
+          volumeMounts:
+            - name: clickhouse-data
+              mountPath: /var/lib/clickhouse
+  volumeClaimTemplates:
+    - metadata:
+        name: clickhouse-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+{{- if .Values.clickhouse.persistence.storageClassName }}
+        storageClassName: {{ .Values.clickhouse.persistence.storageClassName | quote }}
+{{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.clickhouse.persistence.size | quote }}
+{{- end }}

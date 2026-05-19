@@ -1,0 +1,21 @@
+{{- if .Values.clickhouse.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "findpeople-langfuse.fullname" . }}-clickhouse
+  labels:
+{{ include "findpeople-langfuse.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: {{ .Values.clickhouse.service.httpPort }}
+      targetPort: http
+      protocol: TCP
+    - name: native
+      port: {{ .Values.clickhouse.service.nativePort }}
+      targetPort: native
+      protocol: TCP
+  selector:
+{{ include "findpeople-langfuse.clickhouseSelectorLabels" . | nindent 4 }}
+{{- end }}
